@@ -25,7 +25,7 @@ const PRODUCT_DATA = [
     },
 ];
 
-const CTA_URL = 'https://www.uniqlo.com/in/en/spl/ut';
+const CTA_URL = 'https://www.uniqlo.com/in/en/spl/ut-collection/manga-100th?msockid=1b38b6481e1f64f91467a1121fb7658d';
 
 document.addEventListener('DOMContentLoaded', () => {
     const slider         = document.getElementById('slider');
