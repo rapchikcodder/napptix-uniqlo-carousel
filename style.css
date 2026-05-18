@@ -661,8 +661,8 @@ html, body {
     box-shadow: 0 0 0 1px var(--uq-white);
 }
 
-/* Audio button: hanko square chip — bumped to 38px so the speaker icon
-   reads at a glance over any video frame. */
+/* Audio button: hanko square chip with inline-SVG speaker icon — clean
+   render at any size, no alpha tricks. */
 #audioButton {
     position: absolute;
     bottom: 10px;
@@ -671,6 +671,7 @@ html, body {
     height: 38px;
     padding: 0;
     background: var(--uq-ink);
+    color: var(--uq-white);            /* drives SVG stroke via currentColor */
     border: 1.5px solid var(--uq-white);
     border-radius: 0;
     display: flex;
@@ -681,15 +682,14 @@ html, body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-#audioButton img {
+#audioButton .audio-icon {
     width: 20px;
     height: 20px;
-    border-radius: 0;
-    filter: brightness(0) invert(1);
+    display: block;
 }
 
-#audioButton img.hidden,
-#mute { display: none; }
+/* Initial state: video is muted → show "muted" icon, hide "on" icon. */
+#audioButton .icon-on { display: none; }
 
 /* ----------------------------------------------------------------------
    Carousel

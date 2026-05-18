@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const audioButton    = document.getElementById('audioButton');
     const video          = document.querySelector('.responsive-video');
     const interstitialAd = document.getElementById('interstitialAd');
-    const volumeIcon     = audioButton.querySelector('img[src*="audio-muted"]');
-    const unmuteIcon     = audioButton.querySelector('img[src*="audio-on"]');
+    const volumeIcon     = audioButton.querySelector('.icon-muted');
+    const unmuteIcon     = audioButton.querySelector('.icon-on');
     const ticks          = Array.from(document.querySelectorAll('.page-ticks .tick'));
     const ctaButton      = document.getElementById('ctaButton');
 
