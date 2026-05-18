@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="ad.size" content="width=360, height=640">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>UNIQLO × MANGA UT — VOL.01</title>
+
+    <!-- MANGA UT BROADSIDE type stack: condensed display + JP + editorial mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@500;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Phone-frame stage (desktop preview). Collapses on real phones via @media (max-width: 767px). -->
+    <div class="phone-stage">
+
+      <!-- Napptix branding column (left) — visible only on the laptop preview -->
+      <aside class="brand-column" aria-hidden="true">
+        <div class="brand-glow"></div>
+        <img src="./assets/napptix-logo.webp" class="brand-logo" alt="Napptix">
+        <div class="brand-eyebrow">GAMING ADTECH</div>
+        <h1 class="brand-headline">Playable<br><span class="accent">attention.</span></h1>
+        <p class="brand-tag">Turning passive media into measurable engagement — gaming-led creatives for brands that need real interaction.</p>
+        <div class="brand-meta">
+          <div class="brand-meta-row">
+            <span class="brand-meta-k">CAMPAIGN</span>
+            <span class="brand-meta-v">UNIQLO × MANGA UT</span>
+          </div>
+          <div class="brand-meta-row">
+            <span class="brand-meta-k">FORMAT</span>
+            <span class="brand-meta-v">Playable carousel · 9:16</span>
+          </div>
+          <div class="brand-meta-row">
+            <span class="brand-meta-k">DROP</span>
+            <span class="brand-meta-v">VOL.01 · SHUEISHA × 100</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="phone-frame">
+        <div id="interstitialAd" class="interstitial-ad">
+        <div class="ad-content">
+
+            <!-- Halftone field (manga dot texture) -->
+            <svg class="halftone-overlay" aria-hidden="true">
+                <defs>
+                    <pattern id="halftoneDots" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                        <circle cx="1" cy="1" r="0.7" fill="#0A0A0A"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#halftoneDots)"/>
+            </svg>
+
+            <!-- Film grain (barely perceptible) -->
+            <svg class="grain-overlay" aria-hidden="true">
+                <filter id="grainFilter">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+                    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.6 0"/>
+                </filter>
+                <rect width="100%" height="100%" filter="url(#grainFilter)"/>
+            </svg>
+
+            <!-- Vertical katakana side rail -->
+            <div class="katakana-rail" aria-hidden="true">ユニクロ × マンガ UT</div>
+
+            <!-- Close (hanko square) -->
+            <button class="close-btn" type="button" aria-label="Close ad">×</button>
+
+            <!-- Collab lockup -->
+            <div class="collab-lockup">
+                <img src="./assets/uniqlo-logo.webp" class="collab-logo uniqlo" alt="UNIQLO">
+                <span class="collab-x">×</span>
+                <img src="./assets/manga-ut-logo.webp" class="collab-logo manga" alt="MANGA UT">
+            </div>
+
+            <!-- Issue line: editorial broadsheet marker -->
+            <div class="issue-line">
+                <span class="issue-rule"></span>
+                <span class="issue-text">VOL.01&nbsp;&nbsp;/&nbsp;&nbsp;SHUEISHA&nbsp;×&nbsp;100</span>
+                <span class="issue-rule"></span>
+            </div>
+
+            <!-- Hero video panel -->
+            <div class="video-panel">
+                <video autoplay muted playsinline loop class="responsive-video">
+                    <source src="./assets/uniqlo-ut-hero.webm" type="video/webm">
+                    <source src="./assets/uniqlo-ut-hero.mp4"  type="video/mp4">
+                </video>
+                <span class="hanko-stamp" aria-hidden="true">限</span>
+                <button id="audioButton" type="button" aria-label="Toggle audio">
+                    <img src="./assets/audio-muted.webp" alt="">
+                    <img src="./assets/audio-on.webp" id="mute" alt="">
+                </button>
+            </div>
+
+            <!-- Carousel -->
+            <section id="slider">
+                <input type="radio" name="slider" id="s1">
+                <input type="radio" name="slider" id="s2">
+                <input type="radio" name="slider" id="s3" checked>
+
+                <label for="s1" id="slide1">
+                    <a class="slide-link" target="_blank" rel="noopener" aria-label="Shop product 1"></a>
+                    <div class="product-info">
+                        <div class="product-name"></div>
+                        <div class="product-price"></div>
+                    </div>
+                </label>
+                <label for="s2" id="slide2">
+                    <a class="slide-link" target="_blank" rel="noopener" aria-label="Shop product 2"></a>
+                    <div class="product-info">
+                        <div class="product-name"></div>
+                        <div class="product-price"></div>
+                    </div>
+                </label>
+                <label for="s3" id="slide3">
+                    <a class="slide-link" target="_blank" rel="noopener" aria-label="Shop product 3"></a>
+                    <div class="product-info">
+                        <div class="product-name"></div>
+                        <div class="product-price"></div>
+                    </div>
+                </label>
+            </section>
+
+            <!-- Nav arrows -->
+            <button id="prevButton" class="slider-button left" aria-label="Previous">&lt;</button>
+            <button id="nextButton" class="slider-button right" aria-label="Next">&gt;</button>
+
+            <!-- Page indicator: hard square ticks -->
+            <div class="page-ticks" aria-hidden="true">
+                <span class="tick" data-index="0"></span>
+                <span class="tick" data-index="1"></span>
+                <span class="tick" data-index="2"></span>
+            </div>
+
+            <!-- CTA bar -->
+            <a id="ctaButton" class="cta-bar" target="_blank" rel="noopener">
+                <span class="cta-label">SHOP THE DROP</span>
+                <span class="cta-arrow">→</span>
+            </a>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview toolbar: hidden on real phones (≤ 767 px). Lets you pick a
+         device frame and toggle landscape on a laptop. -->
+    <div class="preview-toolbar" id="previewToolbar">
+        <div class="tb-dropdown" id="deviceDropdown">
+            <button class="tb-dropdown-trigger" type="button" onclick="toggleDeviceMenu()">
+                <span id="deviceLabel">iPhone 16 Pro</span>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <!-- Real CSS-pixel dimensions sourced from yesviz.com device DB -->
+            <div class="tb-dropdown-menu">
+                <div class="tb-dropdown-group">
+                    <div class="tb-dropdown-label">iPhone</div>
+                    <div class="tb-dropdown-item selected" data-w="402" data-h="874" onclick="setDevice(this, 'iPhone 16 Pro')">iPhone 16 Pro <span class="dim">402 × 874</span></div>
+                    <div class="tb-dropdown-item" data-w="440" data-h="956" onclick="setDevice(this, 'iPhone 16 Pro Max')">iPhone 16 Pro Max <span class="dim">440 × 956</span></div>
+                    <div class="tb-dropdown-item" data-w="393" data-h="852" onclick="setDevice(this, 'iPhone 16')">iPhone 16 <span class="dim">393 × 852</span></div>
+                    <div class="tb-dropdown-item" data-w="393" data-h="852" onclick="setDevice(this, 'iPhone 15')">iPhone 15 <span class="dim">393 × 852</span></div>
+                    <div class="tb-dropdown-item" data-w="430" data-h="932" onclick="setDevice(this, 'iPhone 15 Pro Max')">iPhone 15 Pro Max <span class="dim">430 × 932</span></div>
+                    <div class="tb-dropdown-item" data-w="375" data-h="667" onclick="setDevice(this, 'iPhone SE')">iPhone SE <span class="dim">375 × 667</span></div>
+                </div>
+                <div class="tb-dropdown-group">
+                    <div class="tb-dropdown-label">Android</div>
+                    <div class="tb-dropdown-item" data-w="360" data-h="780" onclick="setDevice(this, 'Samsung Galaxy S24')">Samsung Galaxy S24 <span class="dim">360 × 780</span></div>
+                    <div class="tb-dropdown-item" data-w="412" data-h="915" onclick="setDevice(this, 'Google Pixel 8')">Google Pixel 8 <span class="dim">412 × 915</span></div>
+                    <div class="tb-dropdown-item" data-w="448" data-h="997" onclick="setDevice(this, 'Google Pixel 8 Pro')">Google Pixel 8 Pro <span class="dim">448 × 997</span></div>
+                    <div class="tb-dropdown-item" data-w="412" data-h="892" onclick="setDevice(this, 'Samsung Galaxy A54')">Samsung Galaxy A54 <span class="dim">412 × 892</span></div>
+                </div>
+                <div class="tb-dropdown-group">
+                    <div class="tb-dropdown-label">Ad Slot</div>
+                    <div class="tb-dropdown-item" data-w="360" data-h="640" onclick="setDevice(this, 'Compact 360 × 640')">Compact 360 × 640 <span class="dim">design target</span></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="tb-btn" id="landscapeBtn" type="button" onclick="toggleLandscape()" title="Toggle landscape">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
+            <span>Landscape</span>
+        </button>
+
+        <button class="tb-btn" type="button" onclick="reloadCreative()" title="Reload creative">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+    </div>
+
+    <script>
+        // Preview-only UI logic (kept separate from the creative's script.js).
+        (function () {
+            const frame = document.querySelector('.phone-frame');
+            const stage = document.querySelector('.phone-stage');
+            const dropdown = document.getElementById('deviceDropdown');
+            const deviceLabel = document.getElementById('deviceLabel');
+            const landscapeBtn = document.getElementById('landscapeBtn');
+
+            let currentW = 375;
+            let currentH = 812;
+            let isLandscape = false;
+
+            window.toggleDeviceMenu = function () {
+                dropdown.classList.toggle('open');
+            };
+
+            window.setDevice = function (el, name) {
+                currentW = parseInt(el.dataset.w, 10);
+                currentH = parseInt(el.dataset.h, 10);
+                applyFrameSize();
+                deviceLabel.textContent = name;
+                dropdown.querySelectorAll('.tb-dropdown-item').forEach(i => i.classList.remove('selected'));
+                el.classList.add('selected');
+                dropdown.classList.remove('open');
+            };
+
+            window.toggleLandscape = function () {
+                isLandscape = !isLandscape;
+                frame.classList.toggle('landscape', isLandscape);
+                landscapeBtn.classList.toggle('is-active', isLandscape);
+                applyFrameSize();
+                // Clear inline transforms on slide labels so the new
+                // orientation's :checked CSS rules take effect (without this,
+                // any prior swipe leaves inline transforms that override CSS).
+                document.querySelectorAll('#slider label').forEach(function (l) {
+                    l.style.transform = '';
+                    l.style.opacity = '';
+                    l.style.zIndex = '';
+                    l.style.transition = '';
+                });
+                window.dispatchEvent(new Event('resize'));
+            };
+
+            window.reloadCreative = function () {
+                // Hard-reload the creative DOM without refreshing the toolbar.
+                location.reload();
+            };
+
+            function applyFrameSize() {
+                if (isLandscape) {
+                    frame.style.width  = currentH + 'px';
+                    frame.style.height = currentW + 'px';
+                } else {
+                    frame.style.width  = currentW + 'px';
+                    frame.style.height = currentH + 'px';
+                }
+            }
+
+            // Click-outside to close dropdown
+            document.addEventListener('click', function (e) {
+                if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+            });
+        })();
+    </script>
+
+    <script src="./script.js"></script>
+</body>
+</html>
